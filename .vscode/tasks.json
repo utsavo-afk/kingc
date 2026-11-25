@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "presentation": { "clear": true, "reveal": "always", "panel": "shared", "showReuseMessage": false },
+  "tasks": [
+    {
+      "label": "c: build active file",
+      "type": "shell",
+      "command": "make build FILE='${relativeFile}' -j",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "c",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      "label": "c: run active file",
+      "type": "shell",
+      "command": "make run FILE='${relativeFile}' -j",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "focus": true },
+      "problemMatcher": {
+        "owner": "c",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      "label": "c: run active file (release)",
+      "type": "shell",
+      "command": "make MODE=release run FILE='${relativeFile}' -j",
+      "presentation": { "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "c: build everything",
+      "type": "shell",
+      "command": "make -j",
+      "problemMatcher": []
+    },
+    {
+      "label": "c: write compile_flags.txt for clangd",
+      "type": "shell",
+      "command": "make compile_flags.txt",
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "c: clean",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}

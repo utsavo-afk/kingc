@@ -1,0 +1,29 @@
+# clangd gets the compiler flags from compile_flags.txt (written by `make`).
+# (~/.config/clangd/config.yaml is told to skip this folder: If/PathExclude.)
+CompileFlags:
+  Compiler: clang-22
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: None    # would flag dbg() (force-included) in every file
+  ClangTidy:
+    FastCheckFilter: Loose
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  BlockEnd: false
+Hover:
+  ShowAKA: true
+Completion:
+  AllScopes: true
+  ArgumentLists: FullPlaceholders
+Documentation:
+  CommentFormat: Doxygen
+---
+# include/ is support code (dbg.h): its lowercase dbg() macros and system
+# internals are deliberate, so don't lint it when it's open in the editor.
+If:
+  PathMatch: include/.*
+Diagnostics:
+  Suppress: "*"

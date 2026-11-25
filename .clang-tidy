@@ -1,0 +1,38 @@
+# Checks that catch real bugs, without nagging about normal beginner C.
+# Shown live by clangd in the editor.
+#
+# Turned off on purpose (too noisy for practice code):
+#   bugprone-easily-swappable-parameters      every f(int a, int b)
+#   bugprone-narrowing-conversions            duplicates the compiler's -Wconversion
+#   bugprone-unchecked-string-to-number-conversion
+#                                             every scanf("%d") / atoi()
+#   clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+#                                             wants memcpy_s & co, which glibc lacks
+#   cert-*                                    mostly re-enables the above under other names
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-unchecked-string-to-number-conversion,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  misc-redundant-expression,
+  readability-misleading-indentation,
+  readability-identifier-naming
+
+# Only report problems in your own code, not in include/ (dbg.h).
+HeaderFilterRegex: '^.*/src/.*'
+
+CheckOptions:
+  # Classic C naming: snake_case everything, UPPER_CASE macros/enum constants
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.EnumConstantCase: UPPER_CASE
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE

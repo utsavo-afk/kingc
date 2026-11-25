@@ -1,0 +1,5 @@
+# Google style formatting, applied to C (https://google.github.io/styleguide/cppguide.html)
+BasedOnStyle: Google
+# `int *p` (the * belongs to the variable in C: `int *p, q;` makes q an int)
+DerivePointerAlignment: false
+PointerAlignment: Right

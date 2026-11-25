@@ -1,0 +1,85 @@
+{
+  // ---------------------------------------------------------------- clangd --
+  // Use the clangd that matches the compiler (clang-22).
+  "clangd.path": "/usr/bin/clangd-22",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders=true",
+    "--pch-storage=memory",
+    "--log=error",
+    "-j=8"
+  ],
+  "clangd.checkUpdates": false,
+  "clangd.detectExtensionConflicts": true,
+
+  // Turn off Microsoft's C++ IntelliSense so it doesn't fight with clangd.
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.autocomplete": "disabled",
+  "C_Cpp.errorSquiggles": "disabled",
+  "C_Cpp.formatting": "disabled",
+  "C_Cpp.hover": "disabled",
+  "makefile.configureOnOpen": false,
+
+  // No Python here: stop the Python extension from injecting PYTHONSTARTUP
+  // into terminals (it caused a "relaunch the terminal" warning on tasks).
+  "python.terminal.shellIntegration.enabled": false,
+  "python.terminal.activateEnvironment": false,
+
+  "files.associations": {
+    "*.h": "c"
+  },
+  "files.watcherExclude": { "**/build/**": true, "**/.cache/**": true },
+  "search.exclude": { "**/build": true, "**/.cache": true },
+
+  // ------------------------------------------------- format on save (Google) --
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.formatOnType": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.rulers": [80],
+    "editor.semanticHighlighting.enabled": true
+  },
+
+  // --------------------------------------------------------------- debugger --
+  "lldb.showDisassembly": "auto",
+  "lldb.dereferencePointers": true,
+  "lldb.consoleMode": "evaluate",
+
+  // ------------------------------------------- semantic colors for Monokai --
+  // clangd tells VS Code what every identifier *is* (parameter, member, type,
+  // std function, macro, ...). These rules color those tokens in Monokai's
+  // own palette.
+  "editor.semanticTokenColorCustomizations": {
+    "[Monokai]": {
+      "enabled": true,
+      "rules": {
+        "variable:c": "#F8F8F2",
+        "variable.readonly:c": "#AE81FF",
+        "variable.globalScope:c": { "foreground": "#F8F8F2", "bold": true },
+        "parameter:c": { "foreground": "#FD971F", "italic": true },
+        "property:c": "#E6E1C4",
+
+        "function:c": "#A6E22E",
+        "function.defaultLibrary:c": "#66D9EF",
+        "operator:c": "#F92672",
+
+        "struct:c": { "foreground": "#66D9EF", "italic": true },
+        "enum:c": { "foreground": "#66D9EF", "italic": true },
+        "type:c": { "foreground": "#66D9EF", "italic": true },
+        "enumMember:c": "#AE81FF",
+
+        "macro:c": { "foreground": "#A6E22E", "italic": true },
+        "label:c": "#F92672",
+        "comment:c": "#75715E",
+
+        "*.usedAsMutablePointer:c": { "underline": true }
+      }
+    }
+  }
+}
